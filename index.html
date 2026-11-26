@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17231f">
+<title>Hearth & Table | Restaurant Management System</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--bg:#f4f6f2;--paper:#fff;--ink:#1c2a23;--muted:#7e8b82;--line:#e5eae4;--green:#234b3b;--green2:#e7f0e9;--gold:#c49a5c;--red:#b65f53;--amber:#c48d3d;--shadow:0 10px 30px #1c30220d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px 'DM Sans',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.app{display:flex;min-height:100vh}.sidebar{width:250px;background:#17231f;color:#f5f7f3;padding:24px 17px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;gap:11px;align-items:center;padding:0 8px 28px}.logo{width:39px;height:39px;border-radius:12px;background:var(--gold);display:grid;place-items:center;color:#1b3025;font:700 24px Georgia}.brand b{display:block;font-size:14px}.brand small{display:block;color:#a3b0a7;font-size:10px;margin-top:3px}.nav-label{font-size:9px;color:#829087;letter-spacing:1.5px;padding:12px 10px 7px}.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;color:#bac4bd;text-align:left;padding:11px 12px;border-radius:8px;font-size:12px}.nav button span{display:inline-block;width:26px;color:#d7bd8e}.nav button:hover,.nav button.active{background:#2a3b33;color:white}.side-bottom{margin-top:auto;padding:15px 9px;color:#9ca99f;font-size:10px;line-height:1.7;border-top:1px solid #34423a}.side-bottom b{color:#e5e9e4}.main{flex:1;min-width:0;padding:0 32px 24px}.topbar{height:83px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}.topbar h1{font:700 24px 'Playfair Display';margin:0}.eyebrow{font-size:9px;letter-spacing:1.6px;color:#89968d;margin:0 0 5px}.top-right{display:flex;align-items:center;gap:13px}.role-chip{background:#e8eee8;color:var(--green);padding:7px 10px;border-radius:20px;font-size:10px;font-weight:700}.avatar{height:34px;width:34px;border-radius:50%;background:#dce8de;color:var(--green);display:grid;place-items:center;font-weight:700;font-size:11px}.page{display:none}.page.active{display:block}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:19px}.page-head h2{font:700 23px 'Playfair Display';margin:0 0 5px}.muted{color:var(--muted);font-size:11px;line-height:1.6;margin:0}.btn{border:0;border-radius:8px;padding:10px 14px;font-size:11px;font-weight:700}.btn:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--green);color:white}.secondary{background:#eaf0eb;color:var(--green)}.danger{background:#f8e9e6;color:#a54e43}.outline{background:white;border:1px solid var(--line);color:#526258}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.stat,.card{background:white;border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:var(--shadow)}.stat span{color:var(--muted);font-size:10px}.stat strong{display:block;font:700 24px 'Playfair Display';margin:8px 0 3px}.stat small{color:#8d9a91;font-size:9px}.two{grid-template-columns:1.25fr .75fr}.three{grid-template-columns:repeat(3,1fr)}.card h3{font-size:13px;margin:0 0 5px}.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.floor-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.table{border:1px solid #e1e8e1;background:#f9fbf8;border-radius:10px;min-height:115px;padding:10px 5px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}.table:hover{border-color:#85a38d;transform:translateY(-1px)}.table.selected{outline:2px solid var(--green);outline-offset:1px}.table.occupied{background:#fff8eb;border-color:#eedbb8}.table.bill{background:#fff3f0;border-color:#ebcfc9}.table.locked{opacity:.72;background:#f1f3f1;border-style:dashed}.table-icon{width:34px;height:25px;border:2px solid #9bb1a0;border-radius:7px;position:relative;margin-bottom:3px}.table-icon:before,.table-icon:after{content:"";position:absolute;left:7px;right:7px;height:4px;border:1px solid #bdcbbf;border-radius:3px}.table-icon:before{top:-7px}.table-icon:after{bottom:-7px}.table b{font-size:11px}.table small{font-size:9px;color:#829087}.waiter-tag{font-size:8px;padding:2px 6px;border-radius:10px;background:#e4ebe5;color:var(--green);font-weight:700;margin-top:2px}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:9px;color:var(--muted)}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.green-dot{background:#83b996}.amber-dot{background:#d5a45c}.red-dot{background:#c56e60}.order-panel{min-height:250px}.empty{text-align:center;padding:55px 15px;color:var(--muted)}.empty b{display:block;color:var(--ink);margin:10px 0 5px}.order-row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #edf0eb;padding:9px 0;font-size:10px}.order-row small{display:block;color:var(--muted);margin-top:3px}.qty{display:flex;gap:6px;align-items:center}.qty button{border:1px solid var(--line);background:#fff;border-radius:5px;width:22px;height:22px}.total{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:13px;margin-top:12px;font-weight:700}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.quick-menu{display:grid;gap:6px;margin-top:12px;max-height:180px;overflow:auto}.quick-menu button{display:flex;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:7px;padding:8px;font-size:10px;text-align:left}.quick-menu button span:last-child{color:var(--green);font-weight:700}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;color:#6e7b72;border-radius:20px;padding:8px 11px;font-size:10px}.tab.active{background:var(--green);color:#fff}.toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:15px}.field{border:1px solid var(--line);border-radius:8px;background:white;padding:10px 11px;font-size:11px;min-width:0;width:100%;color:var(--ink)}.menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.menu-item{background:white;border:1px solid var(--line);border-radius:11px;padding:14px;display:flex;flex-direction:column;min-height:155px}.menu-item .cat{font-size:9px;color:#8b998f;margin-bottom:7px}.menu-item h3{font-size:12px;margin:0 0 6px}.menu-item p{font-size:10px;line-height:1.5;color:var(--muted);margin:0 0 12px}.menu-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto}.price{font-weight:700;color:var(--green);font-size:12px}.menu-bottom button{border:0;background:#eaf1eb;color:var(--green);border-radius:6px;padding:7px 9px;font-size:10px;font-weight:700}.report-bars{display:grid;gap:12px}.bar-row{display:grid;grid-template-columns:100px 1fr 52px;gap:8px;align-items:center;font-size:10px}.bar{height:7px;background:#edf1ec;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:#6f9a7e;border-radius:10px}.bar-row em{text-align:right;font-style:normal;color:#68766d}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:10px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #edf0eb}th{color:#87938b;font-weight:500}.pill{padding:4px 7px;border-radius:20px;background:#eaf2eb;color:#598366;font-size:9px}.pill.occupied{background:#fff2df;color:#a77b36}.pill.bill{background:#fff0ed;color:#ae6256}.online-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.online-badge{display:inline-flex;align-items:center;gap:6px;background:#eef5ef;border:1px solid #d5e4d7;color:var(--green);padding:6px 11px;border-radius:20px;font-size:11px;font-weight:600}.online-dot{width:8px;height:8px;border-radius:50%;background:#2e8b57;box-shadow:0 0 0 2px #bfe3cc}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-grid .wide{grid-column:1/-1}.form-label{display:block;font-size:10px;color:#758279;margin-bottom:5px}.login-screen{position:fixed;inset:0;background:linear-gradient(135deg,#17231f,#294a3b);display:grid;place-items:center;z-index:50;padding:20px}.login-box{width:min(410px,100%);background:white;border-radius:17px;padding:30px;box-shadow:0 25px 80px #0003}.login-brand{display:flex;align-items:center;gap:10px;margin-bottom:24px}.login-box h2{font:700 25px 'Playfair Display';margin:0 0 7px}.login-box .muted{margin-bottom:20px}.login-box label{display:block;font-size:10px;margin:12px 0 6px;color:#66746b}.login-box .btn{width:100%;margin-top:16px}.login-note{font-size:9px;color:#89958d;line-height:1.6;margin-top:14px}.notice{background:#f8f3e9;border:1px solid #eee1c7;color:#846b42;padding:10px 12px;border-radius:8px;font-size:10px;line-height:1.5;margin-bottom:14px}.footer{font-size:9px;letter-spacing:1px;color:#9aa59d;border-top:1px solid var(--line);margin-top:30px;padding-top:15px}.toast{position:fixed;right:20px;bottom:20px;background:#17231f;color:white;padding:12px 15px;border-radius:8px;font-size:11px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:80}.toast.show{opacity:1;transform:none}
+@media(max-width:1000px){.main{padding:0 20px 20px}.two{grid-template-columns:1fr}.menu-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.app{display:block}.sidebar{width:100%;padding:12px 13px;position:sticky;top:0;z-index:10}.brand{padding:0 4px 10px}.brand-mark{width:32px;height:32px}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 10px;font-size:10px}.main{padding:0 12px 18px}.topbar{height:68px;margin-bottom:18px}.topbar h1{font-size:20px}.top-right{gap:7px}.role-chip{font-size:9px}.page-head{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.floor-grid{grid-template-columns:repeat(3,1fr);gap:7px}.table{min-height:94px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.menu-item{padding:10px;min-height:175px}.toolbar{align-items:stretch;flex-direction:column}.tabs{overflow:auto;flex-wrap:nowrap;padding-bottom:4px}.tab{white-space:nowrap}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.bar-row{grid-template-columns:78px 1fr 45px}}
+@media(max-width:380px){.floor-grid{grid-template-columns:repeat(2,1fr)}.menu-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="login-brand"><div class="logo">H</div><div><b>Hearth & Table</b><div class="muted">Restaurant Management System</div></div></div>
+    <h2>Welcome back</h2><p class="muted">Sign in to access your restaurant workspace.</p>
+    <label for="loginRole">Select workspace</label>
+    <select class="field" id="loginRole"><option value="waiter">Waiter</option><option value="manager">Manager</option></select>
+    <label for="loginName">Your name</label><input class="field" id="loginName" value="Ahmet" placeholder="Enter your name">
+    <button class="btn primary" id="loginButton">Enter workspace</button>
+    <p class="login-note">Multi-tab real-time sync active. Open this file in multiple browser tabs with different waiter/manager names to test simultaneous operations and table privacy.</p>
+  </div>
+</div>
+
+<div class="app hidden" id="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">H</div><div><b>Hearth & Table</b><small>Restaurant operations</small></div></div>
+  <div class="nav-label">WAITER WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="floor"><span>▦</span>Floor & Orders</button>
+    <button data-page="myorders"><span>☷</span>Active Orders</button>
+  </nav>
+  <div class="nav-label manager-nav">MANAGEMENT</div>
+  <nav class="nav">
+    <button class="manager-nav" data-page="dashboard"><span>▥</span>Overview</button>
+    <button class="manager-nav" data-page="reports"><span>▤</span>Sales Reports</button>
+    <button class="manager-nav" data-page="menuadmin"><span>＋</span>Menu Management</button>
+    <button class="manager-nav" data-page="tablesadmin"><span>▦</span>Floor Setup</button>
+  </nav>
+  <div class="nav-label">GENERAL</div>
+  <nav class="nav">
+    <button data-page="menu"><span>☰</span>View Menu</button>
+    <button data-page="help"><span>ⓘ</span>Project Information</button>
+  </nav>
+  <div class="side-bottom"><b id="sideUser">Demo User</b><br><span id="sideRole">Waiter account</span><br><span style="color:#69b385">● Live Sync Active</span><br><button class="btn secondary" id="logoutButton" style="margin-top:8px">Sign out</button></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><p class="eyebrow">HEARTH & TABLE · SERVICE OPERATIONS</p><h1 id="pageTitle">Floor & Orders</h1></div><div class="top-right"><span class="role-chip" id="roleChip">WAITER</span><div class="avatar" id="avatar">DU</div></div></header>
+
+<section class="page active" id="page-floor">
+ <div class="page-head"><div><h2>VIP Dining Area</h2><p class="muted">Select an available table or a table assigned to you.</p></div><div class="legend"><span><i class="green-dot"></i>Available</span><span><i class="amber-dot"></i>Occupied</span><span><i class="red-dot"></i>Bill requested</span></div></div>
+ <div class="grid two">
+  <div class="card"><div class="card-head"><div><h3>Restaurant floor plan</h3><p class="muted">Real-time multi-user floor status</p></div><span class="role-chip">GROUND FLOOR</span></div><div class="floor-grid" id="floorGrid"></div></div>
+  <div class="card order-panel" id="orderPanel"><div class="empty">◯<b>No table selected</b><span class="muted">Choose a table from the floor plan.</span></div></div>
+ </div>
+</section>
+
+<section class="page" id="page-myorders">
+ <div class="page-head"><div><h2>Active orders</h2><p class="muted" id="activeOrdersSub">Monitor accessible open orders and requested bills.</p></div><button class="btn secondary" onclick="go('floor')">Open floor plan</button></div>
+ <div class="card"><div class="table-wrap"><table><thead><tr><th>Order</th><th>Table</th><th>Waiter</th><th>Opened</th><th>Items</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody id="activeOrders"></tbody></table></div></div>
+</section>
+
+<section class="page" id="page-dashboard">
+ <div class="page-head"><div><h2>Management overview</h2><p class="muted">A quick overview of active staff, restaurant activity and sales performance.</p></div><button class="btn secondary" onclick="exportCSV()">Export CSV</button></div>
+ <div class="card" style="margin-bottom:16px">
+   <div class="card-head"><div><h3>Active Staff Online Now</h3><p class="muted">Real-time presence of logged-in waiters and managers</p></div><span class="role-chip" id="onlineCount">0 ONLINE</span></div>
+   <div class="online-list" id="onlineStaffList"></div>
+ </div>
+ <div class="grid stats" id="stats"></div>
+ <div class="grid two"><div class="card"><div class="card-head"><div><h3>Best-selling products</h3><p class="muted">Based on completed orders</p></div></div><div class="report-bars" id="dashBest"></div></div><div class="card"><div class="card-head"><div><h3>Table occupancy</h3><p class="muted">Current service status</p></div></div><div id="occupancySummary"></div></div></div>
+</section>
+
+<section class="page" id="page-reports">
+ <div class="page-head"><div><h2>Sales & performance reports</h2><p class="muted">Review sales, menu performance and table activity.</p></div><button class="btn primary" onclick="exportCSV()">Download CSV</button></div>
+ <div class="grid stats" id="reportStats"></div>
+ <div class="grid two">
+  <div class="card"><h3>Sales by menu category</h3><p class="muted" style="margin-bottom:15px">Revenue generated by each category.</p><div class="report-bars" id="categoryBars"></div></div>
+  <div class="card"><h3>Best-selling menu items</h3><p class="muted" style="margin-bottom:15px">Number of units sold.</p><div class="report-bars" id="bestBars"></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><div class="card-head"><div><h3>Table turnover overview</h3><p class="muted">Completed visits per table. Time-based turnover will be calculated after timestamp analysis.</p></div></div><div class="table-wrap"><table><thead><tr><th>Table</th><th>Current status</th><th>Assigned waiter</th><th>Completed visits</th><th>Current order value</th></tr></thead><tbody id="turnoverRows"></tbody></table></div></div>
+ <p class="muted" style="margin-top:10px">Table turnover rate = number of completed table visits ÷ number of available seats or tables during the selected observation period. The final report must specify which denominator is used.</p>
+</section>
+
+<section class="page" id="page-menu">
+ <div class="page-head"><div><h2>Restaurant menu</h2><p class="muted">Browse the menu catalogue, item descriptions, categories and prices.</p></div><span class="role-chip" id="menuItemCount">0 ITEMS</span></div>
+ <div class="toolbar"><div class="tabs" id="menuTabs"></div><input class="field" style="max-width:230px" id="menuSearch" placeholder="Search dishes or descriptions"></div>
+ <div class="grid menu-grid" id="menuGrid"></div>
+</section>
+
+<section class="page" id="page-menuadmin">
+ <div class="page-head"><div><h2>Menu management</h2><p class="muted">Add, edit, activate or deactivate menu items.</p></div><button class="btn primary" id="addMenuButton">＋ Add menu item</button></div>
+ <div class="notice">Sample menu items and prices are illustrative. Replace them with the approved menu, verified descriptions and current prices of the university VIP dining area before pilot testing.</div>
+ <div class="card"><div class="table-wrap"><table><thead><tr><th>Item</th><th>Category</th><th>Description</th><th>Price</th><th>Status</th><th>Action</th></tr></thead><tbody id="menuAdminRows"></tbody></table></div></div>
+</section>
+
+<section class="page" id="page-tablesadmin">
+ <div class="page-head"><div><h2>Floor plan setup</h2><p class="muted">Review sample table numbers and seating capacities.</p></div><button class="btn primary" id="addTableButton">＋ Add table</button></div>
+ <div class="notice">The current 12-table layout is a placeholder. Update table positions, numbering and capacities after measuring the actual VIP dining area.</div>
+ <div class="grid stats" id="tableStats"></div>
+ <div class="card"><div class="table-wrap"><table><thead><tr><th>Table number</th><th>Seating capacity</th><th>Area</th><th>Current status</th><th>Action</th></tr></thead><tbody id="tableAdminRows"></tbody></table></div></div>
+</section>
+
+<section class="page" id="page-help">
+ <div class="page-head"><div><h2>Project information</h2><p class="muted">Draft scope, system modules and current prototype limitations.</p></div></div>
+ <div class="grid two">
+  <div class="card"><h3>Project objective</h3><p class="muted" style="margin-top:9px">To develop and pilot-test a responsive web-based restaurant and service-area management application. The system provides separate waiter and manager workspaces, a visual floor plan, menu management, order handling and operational reports.</p></div>
+  <div class="card"><h3>Technology stack</h3><p class="muted" style="margin-top:9px">Frontend: HTML5, CSS3 and JavaScript. Real-time sync: BroadcastChannel + LocalStorage persistence. Future production backend: Supabase Database and Authentication.</p></div>
+  <div class="card"><h3>Waiter functions</h3><p class="muted" style="margin-top:9px">Select available tables, start orders, add menu items, change quantities, review order totals, request bills and close table visits. Tables opened by one waiter are isolated from other waiters.</p></div>
+  <div class="card"><h3>Manager functions</h3><p class="muted" style="margin-top:9px">Monitor online staff in real time, view all active tables and order contents, review sales and best-selling items, and manage menu items and table setup.</p></div>
+  <div class="card"><h3>Multi-user rules</h3><p class="muted" style="margin-top:9px">When a waiter opens a table, only that waiter and logged-in managers can view or modify its order contents. Other waiters see the table as occupied along with the assigned waiter's name.</p></div>
+  <div class="card"><h3>Next development steps</h3><p class="muted" style="margin-top:9px">Connect Supabase for cross-device internet sync, configure secure authentication and role permissions, enter verified restaurant data, and conduct the live pilot test.</p></div>
+ </div>
+</section>
+<div class="footer">HEARTH & TABLE · RESTAURANT MANAGEMENT SYSTEM · MULTI-USER PROTOTYPE</div>
+</main></div>
+
+<div class="toast" id="toast"></div>
+<div class="login-screen hidden" id="modalScreen" style="background:#17231f99">
+ <div class="login-box" style="width:min(520px,100%)"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="modalTitle">Add menu item</h2><button class="btn outline" id="closeModal">✕</button></div><div id="modalContent"></div></div>
+</div>
+
+<script>
+const KEY='hearth_table_draft_03';
+const PRESENCE_KEY='hearth_table_presence_03';
+const SESSION_ID='sess_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+const channel=new BroadcastChannel('hearth_table_sync');
+
+const starterMenu=[
+{id:1,name:'Seasonal Soup',category:'Starters',description:'Daily soup prepared with seasonal vegetables and fresh herbs.',price:95,active:true},
+{id:2,name:'Roasted Tomato Soup',category:'Starters',description:'Slow-roasted tomato soup with basil oil and toasted croutons.',price:110,active:true},
+{id:3,name:'Garden Salad',category:'Starters',description:'Mixed greens, cucumber, tomato and house dressing.',price:145,active:true},
+{id:4,name:'Grilled Chicken',category:'Main Courses',description:'Grilled chicken breast served with rice and seasonal vegetables.',price:285,active:true},
+{id:5,name:'Beef Meatballs',category:'Main Courses',description:'House-style beef meatballs with creamy mashed potatoes.',price:320,active:true},
+{id:6,name:'Vegetable Pasta',category:'Main Courses',description:'Pasta with seasonal vegetables and tomato sauce.',price:245,active:true},
+{id:7,name:'Baked Sea Bass',category:'Main Courses',description:'Oven-baked sea bass with lemon and fresh greens.',price:390,active:true},
+{id:8,name:'Rice Pilaf',category:'Sides',description:'Traditional butter-finished rice pilaf.',price:85,active:true},
+{id:9,name:'Seasonal Vegetables',category:'Sides',description:'Steamed seasonal vegetables finished with olive oil.',price:95,active:true},
+{id:10,name:'Chocolate Cake',category:'Desserts',description:'Chocolate sponge cake with cocoa ganache.',price:150,active:true},
+{id:11,name:'Fresh Fruit Plate',category:'Desserts',description:'A selection of seasonal fresh fruit.',price:125,active:true},
+{id:12,name:'Turkish Tea',category:'Beverages',description:'Freshly brewed Turkish black tea.',price:35,active:true},
+{id:13,name:'Ayran',category:'Beverages',description:'Traditional chilled yoghurt drink.',price:45,active:true},
+{id:14,name:'Still Water',category:'Beverages',description:'Bottled still drinking water.',price:30,active:true},
+{id:15,name:'Filter Coffee',category:'Beverages',description:'Freshly brewed filter coffee.',price:90,active:true}
+];
+const capacities=[2,2,4,4,4,6,2,4,4,6,2,4];
+function fresh(){return{menu:starterMenu.map(x=>({...x})),tables:capacities.map((c,i)=>({id:i+1,number:i+1,capacity:c,area:'VIP Dining Area'})),orders:[],visits:[]}}
+
+let db=load(),selected=null,role='waiter',user='Demo User',menuCategory='All',menuQuery='',isLoggedIn=false;
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||fresh()}catch{return fresh()}}
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(db));
+  channel.postMessage({type:'DB_UPDATED'});
+}
+
+// Çevrimiçi Personel Takibi (Heartbeat + BroadcastChannel)
+function getPresence(){
+  try{
+    let raw=JSON.parse(localStorage.getItem(PRESENCE_KEY))||{};
+    let now=Date.now();
+    let active={};
+    for(let k in raw){
+      if(now - raw[k].lastSeen < 8000) active[k]=raw[k];
+    }
+    return active;
+  }catch{return {}}
+}
+
+function updatePresence(){
+  if(!isLoggedIn)return;
+  let active=getPresence();
+  active[SESSION_ID]={
+    name:user,
+    role:role,
+    loginTime:active[SESSION_ID]?.loginTime || new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),
+    lastSeen:Date.now()
+  };
+  localStorage.setItem(PRESENCE_KEY,JSON.stringify(active));
+  channel.postMessage({type:'PRESENCE_UPDATED'});
+  renderOnlineStaff();
+}
+
+function removePresence(){
+  let active=getPresence();
+  delete active[SESSION_ID];
+  localStorage.setItem(PRESENCE_KEY,JSON.stringify(active));
+  channel.postMessage({type:'PRESENCE_UPDATED'});
+}
+
+setInterval(updatePresence,3000);
+window.addEventListener('beforeunload',removePresence);
+
+// Diğer sekmelerden gelen değişiklikleri dinle
+channel.onmessage=(e)=>{
+  if(e.data.type==='DB_UPDATED'){
+    db=load();
+    if(selected && activeOrder(selected) && !canAccessOrder(activeOrder(selected))){
+      selected=null;
+    }
+    renderAll();
+  }else if(e.data.type==='PRESENCE_UPDATED'){
+    renderOnlineStaff();
+  }
+};
+window.addEventListener('storage',(e)=>{
+  if(e.key===KEY){db=load();renderAll();}
+  if(e.key===PRESENCE_KEY){renderOnlineStaff();}
+});
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(n){return new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:2}).format(n)}
+function notify(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+function activeOrder(id){return db.orders.find(o=>o.tableId===id&&o.status!=='closed'&&o.status!=='cancelled')}
+function total(o){return o.items.reduce((a,i)=>a+i.price*i.qty,0)}
+function status(id){let o=activeOrder(id);return o?.status==='bill'?'bill':o?'occupied':'available'}
+function initials(s){return s.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase()}
+
+// Yetki kontrolü: Siparişi açan garson veya Manager görebilir
+function canAccessOrder(o){
+  if(!o)return true;
+  if(role==='manager')return true;
+  return o.waiter.trim().toLowerCase()===user.trim().toLowerCase();
+}
+
+function enter(){
+  let inputName=document.getElementById('loginName').value.trim();
+  if(!inputName){notify('Please enter your name.');return}
+  role=document.getElementById('loginRole').value;
+  user=inputName;
+  isLoggedIn=true;
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  document.getElementById('roleChip').textContent=role.toUpperCase();
+  document.getElementById('sideUser').textContent=user;
+  document.getElementById('sideRole').textContent=role+' account';
+  document.getElementById('avatar').textContent=initials(user);
+  document.querySelectorAll('.manager-nav').forEach(e=>e.classList.toggle('hidden',role!=='manager'));
+  document.getElementById('activeOrdersSub').textContent=role==='manager'
+    ?'Monitoring all active orders across all waiters.'
+    :'Showing only active orders assigned to you.';
+  updatePresence();
+  go('floor');
+  renderAll();
+}
+
+document.getElementById('loginButton').onclick=enter;
+document.getElementById('logoutButton').onclick=()=>{
+  removePresence();
+  isLoggedIn=false;
+  selected=null;
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('loginScreen').classList.remove('hidden');
+};
+
+function go(name){
+  if(role!=='manager'&&['dashboard','reports','menuadmin','tablesadmin'].includes(name)){
+    notify('Manager access is required for this section.');
+    return;
+  }
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
+  document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+  const titles={floor:'Floor & Orders',myorders:'Active Orders',dashboard:'Management Overview',reports:'Sales Reports',menu:'Restaurant Menu',menuadmin:'Menu Management',tablesadmin:'Floor Setup',help:'Project Information'};
+  document.getElementById('pageTitle').textContent=titles[name]||name;
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+
+function renderOnlineStaff(){
+  let active=Object.values(getPresence());
+  let countEl=document.getElementById('onlineCount');
+  let listEl=document.getElementById('onlineStaffList');
+  if(!countEl||!listEl)return;
+  countEl.textContent=active.length+' ONLINE';
+  listEl.innerHTML=active.map(u=>`
+    <div class="online-badge">
+      <span class="online-dot"></span>
+      <span>${esc(u.name)}</span>
+      <small style="opacity:.75">(${u.role} · since ${u.loginTime})</small>
+    </div>
+  `).join('')||'<span class="muted">No active users online.</span>';
+}
+
+function renderFloor(){
+  document.getElementById('floorGrid').innerHTML=db.tables.map(t=>{
+    let s=status(t.id),o=activeOrder(t.id);
+    let allowed=canAccessOrder(o);
+    let priceInfo=(o && allowed)?' · '+money(total(o)):'';
+    let waiterTag=o?`<span class="waiter-tag">👤 ${esc(o.waiter)}</span>`:'';
+    return `<button class="table ${s} ${selected===t.id?'selected':''} ${!allowed?'locked':''}" onclick="selectTable(${t.id})">
+      <i class="table-icon"></i>
+      <b>Table ${t.number}</b>
+      <small>${t.capacity} seats</small>
+      <small>${s==='bill'?'Bill requested':s==='occupied'?'Occupied':'Available'}${priceInfo}</small>
+      ${waiterTag}
+    </button>`;
+  }).join('');
+  renderOrder();
+}
+
+function selectTable(id){
+  let o=activeOrder(id);
+  if(o && !canAccessOrder(o)){
+    notify(`Access restricted: Table is currently managed by ${o.waiter}.`);
+    return;
+  }
+  selected=id;
+  renderFloor();
+}
+
+function renderOrder(){
+  let el=document.getElementById('orderPanel');
+  if(!selected){
+    el.innerHTML='<div class="empty">＋<b>No table selected</b><span class="muted">Choose an available table or your own active table from the floor plan.</span></div>';
+    return;
+  }
+  let t=db.tables.find(x=>x.id===selected),o=activeOrder(selected);
+  if(o && !canAccessOrder(o)){
+    selected=null;
+    renderOrder();
+    return;
+  }
+  el.innerHTML=`
+    <div class="card-head">
+      <div>
+        <h3>Table ${t.number}</h3>
+        <p class="muted">${t.capacity} seats · ${o?'Order '+o.id+' (Waiter: '+esc(o.waiter)+')':'New table visit'}</p>
+      </div>
+      <span class="role-chip">${o?o.status.toUpperCase():'AVAILABLE'}</span>
+    </div>
+    ${o?`<div>${o.items.map((i,n)=>`<div class="order-row"><div><b>${esc(i.name)}</b><small>${money(i.price)} each · ${money(i.price*i.qty)}</small></div><div class="qty"><button onclick="qty(${n},-1)">−</button>${i.qty}<button onclick="qty(${n},1)">+</button></div></div>`).join('')||'<p class="muted">No items added yet.</p>'}`:'<p class="muted">Start an order to claim this table, then add items from the menu.</p>'}
+    <div class="total"><span>Order total</span><span>${money(o?total(o):0)}</span></div>
+    <div class="actions">
+      <button class="btn primary" onclick="startOrder()" ${o?'disabled':''}>${o?'Order active':'Start order'}</button>
+      <button class="btn secondary" onclick="requestBill()" ${!o||o.status==='bill'?'disabled':''}>Request bill</button>
+      <button class="btn danger" onclick="closeOrder()" ${!o?'disabled':''}>Close table</button>
+    </div>
+    <div style="margin-top:18px">
+      <h3>Quick add items</h3>
+      <div class="quick-menu">${db.menu.filter(m=>m.active).slice(0,9).map(m=>`<button onclick="addItem(${m.id})"><span>${esc(m.name)}</span><span>${money(m.price)} ＋</span></button>`).join('')}</div>
+    </div>`;
+}
+
+function startOrder(){
+  if(!selected)return;
+  db=load(); // Çakışmayı önlemek için en güncel veriyi kontrol et
+  let existing=activeOrder(selected);
+  if(existing){
+    notify(`Table was already opened by ${existing.waiter}.`);
+    renderAll();
+    return;
+  }
+  let t=db.tables.find(x=>x.id===selected);
+  db.orders.push({id:'HT-'+Date.now().toString().slice(-6),tableId:selected,waiter:user,status:'open',createdAt:new Date().toISOString(),closedAt:null,items:[]});
+  save();
+  renderAll();
+  notify('Order started for Table '+(t?t.number:selected));
+}
+
+function addItem(id){
+  if(!selected){notify('Select a table first.');return}
+  if(!activeOrder(selected))startOrder();
+  let o=activeOrder(selected);
+  if(!o || !canAccessOrder(o))return;
+  let m=db.menu.find(x=>x.id===id);
+  if(!m)return;
+  let line=o.items.find(x=>x.menuId===id);
+  if(line)line.qty++;
+  else o.items.push({menuId:m.id,name:m.name,price:Number(m.price),qty:1});
+  o.status='open';
+  save();
+  renderAll();
+  notify(m.name+' added');
+}
+
+function qty(n,d){
+  let o=activeOrder(selected);
+  if(!o || !canAccessOrder(o))return;
+  o.items[n].qty+=d;
+  if(o.items[n].qty<=0)o.items.splice(n,1);
+  save();
+  renderAll();
+}
+
+function requestBill(){
+  let o=activeOrder(selected);
+  if(!o || !canAccessOrder(o))return;
+  o.status='bill';
+  save();
+  renderAll();
+  notify('Bill requested');
+}
+
+function closeOrder(){
+  let o=activeOrder(selected);
+  if(!o || !canAccessOrder(o))return;
+  if(!o.items.length){notify('Add at least one item before closing.');return}
+  let t=db.tables.find(x=>x.id===selected);
+  o.status='closed';
+  o.closedAt=new Date().toISOString();
+  db.visits.push({tableId:selected,orderId:o.id,total:total(o),closedAt:o.closedAt});
+  save();
+  renderAll();
+  notify('Table '+(t?t.number:selected)+' closed');
+}
+
+function renderActiveOrders(){
+  let rows=db.orders.filter(o=>o.status!=='closed'&&o.status!=='cancelled'&&canAccessOrder(o));
+  document.getElementById('activeOrders').innerHTML=rows.map(o=>{
+    let t=db.tables.find(x=>x.id===o.tableId);
+    return `<tr>
+      <td>${o.id}</td>
+      <td>Table ${t?t.number:o.tableId}</td>
+      <td><b>${esc(o.waiter)}</b></td>
+      <td>${new Date(o.createdAt).toLocaleTimeString()}</td>
+      <td>${o.items.reduce((a,i)=>a+i.qty,0)}</td>
+      <td>${money(total(o))}</td>
+      <td><span class="pill ${o.status==='bill'?'bill':'occupied'}">${o.status}</span></td>
+      <td><button class="btn secondary" onclick="selected=${o.tableId};go('floor');renderFloor()">Open</button></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="8">No active orders available for your workspace.</td></tr>';
+}
+
+function reportData(){
+  let closed=db.orders.filter(o=>o.status==='closed'),
+      sales=closed.reduce((a,o)=>a+total(o),0),
+      units=closed.reduce((a,o)=>a+o.items.reduce((b,i)=>b+i.qty,0),0),
+      products={},cats={};
+  closed.forEach(o=>o.items.forEach(i=>{
+    products[i.name]=(products[i.name]||0)+i.qty;
+    let c=db.menu.find(m=>m.id===i.menuId)?.category||'Other';
+    cats[c]=(cats[c]||0)+i.price*i.qty;
+  }));
+  return{closed,sales,units,products,cats,active:db.orders.filter(o=>o.status!=='closed'&&o.status!=='cancelled')};
+}
+
+function statsHTML(data){
+  return[['Recorded sales',money(data.sales),'Closed orders'],['Completed orders',data.closed.length,'Finished table visits'],['Active tables',data.active.length,'Open or bill requested'],['Items sold',data.units,'Units in completed orders']].map(x=>`<div class="stat"><span>${x[0]}</span><strong>${x[1]}</strong><small>${x[2]}</small></div>`).join('');
+}
+
+function bars(id,obj,currency=false){
+  let entries=Object.entries(obj).sort((a,b)=>b[1]-a[1]);
+  let max=Math.max(1,...entries.map(x=>x[1]));
+  document.getElementById(id).innerHTML=entries.length?entries.slice(0,8).map(([n,v])=>`<div class="bar-row"><span title="${esc(n)}">${esc(n.length>14?n.slice(0,13)+'…':n)}</span><div class="bar"><i style="width:${v/max*100}%"></i></div><em>${currency?money(v):v}</em></div>`).join(''):'<p class="muted">No completed orders yet. Close an order to populate this report.</p>';
+}
+
+function renderReports(){
+  let d=reportData();
+  document.getElementById('stats').innerHTML=statsHTML(d);
+  document.getElementById('reportStats').innerHTML=statsHTML(d);
+  bars('dashBest',d.products);
+  bars('bestBars',d.products);
+  bars('categoryBars',d.cats,true);
+  let occ=db.tables.filter(t=>status(t.id)!=='available').length;
+  document.getElementById('occupancySummary').innerHTML=`<div style="font:700 28px 'Playfair Display';margin:12px 0">${db.tables.length?Math.round(occ/db.tables.length*100):0}%</div><p class="muted">${occ} of ${db.tables.length} tables currently occupied or awaiting bill.</p><div class="bar" style="margin:15px 0"><i style="width:${db.tables.length?occ/db.tables.length*100:0}%"></i></div><p class="muted">Available: ${db.tables.length-occ} · In service: ${occ}</p>`;
+  document.getElementById('turnoverRows').innerHTML=db.tables.map(t=>{
+    let o=activeOrder(t.id);
+    return `<tr><td>Table ${t.number}</td><td><span class="pill ${status(t.id)}">${status(t.id)}</span></td><td>${o?esc(o.waiter):'—'}</td><td>${db.visits.filter(v=>v.tableId===t.id).length}</td><td>${o?money(total(o)):'—'}</td></tr>`;
+  }).join('');
+}
+
+function renderMenu(){
+  let cats=['All',...new Set(db.menu.map(m=>m.category))];
+  document.getElementById('menuTabs').innerHTML=cats.map(c=>`<button class="tab ${menuCategory===c?'active':''}" onclick="menuCategory='${esc(c)}';renderMenu()">${esc(c)}</button>`).join('');
+  let items=db.menu.filter(m=>m.active&&(menuCategory==='All'||m.category===menuCategory)&&(`${m.name} ${m.description}`.toLowerCase().includes(menuQuery)));
+  document.getElementById('menuItemCount').textContent=db.menu.filter(m=>m.active).length+' ITEMS';
+  document.getElementById('menuGrid').innerHTML=items.map(m=>`<article class="menu-item"><div class="cat">${esc(m.category)}</div><h3>${esc(m.name)}</h3><p>${esc(m.description)}</p><div class="menu-bottom"><span class="price">${money(m.price)}</span><button onclick="menuAdd(${m.id})">＋ Add</button></div></article>`).join('')||'<p class="muted">No matching menu items.</p>';
+}
+
+function menuAdd(id){
+  if(!selected){go('floor');notify('Select an available or assigned table first.');return}
+  addItem(id);
+}
+document.getElementById('menuSearch').addEventListener('input',e=>{menuQuery=e.target.value.toLowerCase();renderMenu()});
+
+function renderMenuAdmin(){
+  document.getElementById('menuAdminRows').innerHTML=db.menu.map(m=>`<tr><td><b>${esc(m.name)}</b></td><td>${esc(m.category)}</td><td>${esc(m.description)}</td><td>${money(m.price)}</td><td><span class="pill">${m.active?'Active':'Inactive'}</span></td><td><button class="btn secondary" onclick="editMenu(${m.id})">Edit</button> <button class="btn outline" onclick="toggleMenu(${m.id})">${m.active?'Disable':'Enable'}</button></td></tr>`).join('');
+}
+
+function renderTablesAdmin(){
+  let occ=db.tables.filter(t=>status(t.id)!=='available').length;
+  document.getElementById('tableStats').innerHTML=[['Total tables',db.tables.length],['Available',db.tables.length-occ],['In service',occ],['Total seats',db.tables.reduce((a,t)=>a+t.capacity,0)]].map(x=>`<div class="stat"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');
+  document.getElementById('tableAdminRows').innerHTML=db.tables.map(t=>`<tr><td>Table ${t.number}</td><td>${t.capacity}</td><td>${esc(t.area)}</td><td><span class="pill ${status(t.id)}">${status(t.id)}</span></td><td><button class="btn secondary" onclick="editTable(${t.id})">Edit</button></td></tr>`).join('');
+}
+
+function renderAll(){
+  renderFloor();
+  renderActiveOrders();
+  renderReports();
+  renderMenu();
+  renderMenuAdmin();
+  renderTablesAdmin();
+  renderOnlineStaff();
+}
+
+function openModal(title,html,onSave){
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalContent').innerHTML=html;
+  document.getElementById('modalScreen').classList.remove('hidden');
+  document.getElementById('modalSave')?.addEventListener('click',()=>{if(onSave())document.getElementById('modalScreen').classList.add('hidden')});
+}
+function closeModal(){document.getElementById('modalScreen').classList.add('hidden')}
+document.getElementById('closeModal').onclick=closeModal;
+
+function menuForm(m={}){
+  openModal(m.id?'Edit menu item':'Add menu item',`<div class="form-grid"><div class="wide"><label class="form-label">Item name</label><input class="field" id="fName" value="${esc(m.name||'')}"></div><div><label class="form-label">Category</label><select class="field" id="fCat">${['Starters','Main Courses','Sides','Desserts','Beverages'].map(c=>`<option ${m.category===c?'selected':''}>${c}</option>`).join('')}</select></div><div><label class="form-label">Price (TRY)</label><input class="field" id="fPrice" type="number" min="0" step=".01" value="${m.price??''}"></div><div class="wide"><label class="form-label">Description</label><textarea class="field" id="fDesc" rows="3">${esc(m.description||'')}</textarea></div></div><button class="btn primary" id="modalSave">Save menu item</button>`,()=>{
+    let name=document.getElementById('fName').value.trim(),price=Number(document.getElementById('fPrice').value);
+    if(!name||!Number.isFinite(price)||price<0){notify('Enter a valid name and price.');return false}
+    let item={id:m.id||Math.max(0,...db.menu.map(x=>x.id))+1,name,category:document.getElementById('fCat').value,price,description:document.getElementById('fDesc').value.trim(),active:m.active??true};
+    if(m.id)db.menu[db.menu.findIndex(x=>x.id===m.id)]=item;
+    else db.menu.push(item);
+    save();renderAll();notify('Menu item saved.');return true;
+  });
+}
+document.getElementById('addMenuButton').onclick=()=>menuForm();
+function editMenu(id){menuForm(db.menu.find(m=>m.id===id))}
+function toggleMenu(id){let m=db.menu.find(x=>x.id===id);m.active=!m.active;save();renderAll();notify('Menu availability updated.')}
+
+function tableForm(t={}){
+  openModal(t.id?'Edit table':'Add table',`<div class="form-grid"><div><label class="form-label">Table number</label><input class="field" id="tNumber" type="number" min="1" value="${t.number??''}"></div><div><label class="form-label">Seating capacity</label><input class="field" id="tCapacity" type="number" min="1" max="30" value="${t.capacity??4}"></div><div class="wide"><label class="form-label">Area / section</label><input class="field" id="tArea" value="${esc(t.area||'VIP Dining Area')}"></div></div><button class="btn primary" id="modalSave">Save table</button>`,()=>{
+    let number=Number(document.getElementById('tNumber').value),capacity=Number(document.getElementById('tCapacity').value);
+    if(!number||!capacity||db.tables.some(x=>x.number===number&&x.id!==t.id)){notify('Enter a unique table number and valid capacity.');return false}
+    let item={id:t.id||Math.max(0,...db.tables.map(x=>x.id))+1,number,capacity,area:document.getElementById('tArea').value.trim()||'VIP Dining Area'};
+    if(t.id)db.tables[db.tables.findIndex(x=>x.id===t.id)]=item;
+    else db.tables.push(item);
+    save();renderAll();notify('Table saved.');return true;
+  });
+}
+document.getElementById('addTableButton').onclick=()=>tableForm();
+function editTable(id){tableForm(db.tables.find(t=>t.id===id))}
+
+function exportCSV(){
+  let rows=[['Order','Table','Waiter','Status','Created','Closed','Item','Qty','Unit Price','Line Total']];
+  db.orders.forEach(o=>o.items.forEach(i=>rows.push([o.id,o.tableId,o.waiter,o.status,o.createdAt,o.closedAt||'',i.name,i.qty,i.price,i.qty*i.price])));
+  let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');
+  let a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+  a.href=url;a.download='hearth-table-pilot-orders.csv';a.click();URL.revokeObjectURL(url);
+}
+renderAll();
+</script>
+</body>
+</html>
